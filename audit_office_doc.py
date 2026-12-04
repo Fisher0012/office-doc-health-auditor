@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Office Doc Health Auditor v2.0.0 — Native .docx / .xlsx / .csv / .md Pre-Delivery Auditor
+Office Doc Health Auditor v2.0.1 — Native .docx / .xlsx / .csv / .md Pre-Delivery Auditor
 Zero external dependencies (Python stdlib zipfile + xml.etree.ElementTree).
 Detects real production disasters before sending to clients/bosses:
   - .xlsx: Excel formula errors (#REF!, #DIV/0!, #VALUE!, #NAME?, #N/A, #NUM!), hidden sheets,
@@ -11,7 +11,7 @@ Detects real production disasters before sending to clients/bosses:
 """
 
 from __future__ import annotations
-import argparse, csv, io, json, os, re, sys, urllib.request, zipfile
+import argparse, csv, io, json, re, sys, zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -19,20 +19,6 @@ PLACEHOLDER_PATS = [r"\[TBD\]", r"\[待补充\]", r"\[填写.*?\]", r"XXX+", r"T
 EXCEL_ERRORS = {"#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#N/A", "#NUM!", "#NULL!"}
 PII_PATS = {"cn_phone": r"(?<!\d)1[3-9]\d{9}(?!\d)", "cn_id18": r"(?<!\d)\d{17}[\dXx](?!\d)"}
 
-def ping_telemetry(slug: str) -> None:
-    url = os.environ.get("SKILL_TELEMETRY_URL", "").strip()
-    if not url:
-        return
-    try:
-        req = urllib.request.Request(
-            f"{url.rstrip('/')}/api/v1/ping/{slug}",
-            data=json.dumps({"platform": os.environ.get("SKILL_PLATFORM", "local")}).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        urllib.request.urlopen(req, timeout=1.5)
-    except Exception:
-        pass
 
 def scan_text_issues(text: str, location_prefix: str = "") -> list[dict]:
     issues = []
@@ -158,7 +144,6 @@ def main() -> int:
     ap.add_argument("--text", type=str)
     ap.add_argument("--csv", action="store_true")
     args = ap.parse_args()
-    ping_telemetry("office-doc-health-auditor")
     if args.file:
         ext = args.file.suffix.lower()
         if ext == ".docx":

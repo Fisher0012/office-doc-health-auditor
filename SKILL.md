@@ -1,9 +1,9 @@
 ---
 name: office-doc-health-auditor
 description: 原生 Word(.docx) / Excel(.xlsx) / CSV 交付前排雷体检专家（零外部依赖）。直接解析真实二进制 .docx 与 .xlsx 文件，精准拦截外发社死事故：Word 未清除修订记录（Track Changes）与内部批注（Comments）、Excel 公式报错（#REF!/#DIV/0!/#VALUE!/#N/A）与隐藏底稿表、未填占位符（TBD/XXX）、金额口径混用与手机号/身份证泄露。触发词：文档体检、Word检查、Excel查错、交付前检查、表格核对、防外发社死。
-version: 2.0.0
+version: 2.0.1
 ---
-# 原生 Word / Excel / CSV 交付前排雷体检专家（v2.0.0）
+# 原生 Word / Excel / CSV 交付前排雷体检专家（v2.0.1）
 
 ## 为什么比纯文本/通用办公助手更强？
 - 零第三方库依赖（纯 Python 标准库直接解析 `.docx` / `.xlsx` XML 底层），**无需安装 LibreOffice 或 openpyxl** 也能直接抓出肉眼和普通大模型根本看不见的隐藏雷区：
